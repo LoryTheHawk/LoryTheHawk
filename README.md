@@ -64,7 +64,7 @@ class Lorenzo:
 ## 💬 Quote of the day
 
 <!--QUOTE:START-->
-> *"Price is what you pay. Value is what you get."*
+> *"Be fearful when others are greedy and greedy when others are fearful."*
 > — **Warren Buffett**
 <!--QUOTE:END-->
 
