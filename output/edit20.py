@@ -11,32 +11,25 @@ END_S = 20.0
 # Runs: (source, [cut beats...], framings per shot as (scale, focus) or None=wide)
 # Cut beats follow the reference's cut list over its first 20 s.
 RUNS = [
- ("A", [0, 4, 6]),                     # intro: hotel at blue hour + title, then people crossing
- ("E", [6, 7, 8, 9, 10, 12]),          # Presidential Palace, flags
- ("F", [12, 14, 16]),                  # Gediminas
- ("C", [16, 18, 19, 20]),              # statue with cane
- ("B", [20, 21, 22, 24]),              # mural + swings (into the music break)
- ("G", [24, 26, 28, 32]),              # night statue on the drop
- ("D", [32, 35, 36, 37, 38, 40]),      # seated sculptures / square
- ("H", [40, 41, 42, 43, 44, 46]),      # gas station
- ("P", [46, 50, END_S / BEAT]),  # Three Crosses in fog, held to the end
+ ("A", [0, 6]),          # intro: hotel at blue hour, title for 1.5 s, people walk in (one continuous take)
+ ("E", [6, 12]),         # Presidential Palace, flags
+ ("F", [12, 16]),        # Gediminas
+ ("C", [16, 20]),        # statue with cane
+ ("B", [20, 24]),        # mural + swings (into the music break)
+ ("G", [24, 32]),        # night statue on the drop
+ ("D", [32, 36, 40]),    # seated sculptures, then the square (two different views)
+ ("H", [40, 46]),        # gas station
+ ("P", [46, END_S / BEAT]),  # Three Crosses in fog, one static shot to the end
 ]
 FILES = {"A": "IMG_1862.mp4", "B": "IMG_1873.mp4", "C": "IMG_1880.mp4", "D": "IMG_1890.mp4", "E": "IMG_1900.mp4",
          "F": "IMG_1906.mp4", "G": "IMG_1958.mp4", "H": "IMG_1981.mp4", "P": "IMG_1953.jpeg"}
-# per-shot framing (scale, fx, fy); scale 1 = full 9:16 frame. At most one mild crop change per location.
-FRAMING = {
- "A": [(1, .5, .48), (1, .5, .5)],
- "E": [(1, .5, .5), (1, .5, .5), (1.25, .47, .40), (1, .5, .5), (1, .5, .5)],
- "F": [(1, .5, .5), (1.2, .5, .32)],
- "C": [(1, .45, .5), (1, .45, .5), (1.25, .36, .40)],
- "B": [(1, .42, .48), (1, .42, .48), (1, .42, .48)],
- "G": [(1, .5, .5), (1, .5, .5), (1.15, .52, .40)],
- "D": [(1, .20, .5), (1, .20, .5), (1, .66, .5), (1, .20, .5), (1, .66, .5)],
- "H": [(1, .5, .5), (1, .5, .5), (1.2, .6, .6), (1, .5, .5), (1, .5, .5)],
- "P": [(1, .5, .5), (1.15, .5, .46)],
-}
-START = {"A": [0.0, 2.6]}   # explicit source start times (s); others are spread evenly over the clip
-
+FRAMING = {k: [(1, .5, .5)] for k in FILES}
+FRAMING["A"] = [(1, .5, .48)]
+FRAMING["C"] = [(1, .45, .5)]
+FRAMING["B"] = [(1, .42, .48)]
+FRAMING["D"] = [(1, .20, .5), (1, .66, .5)]
+START = {"A": [1.1], "D": [0.4, 3.4]}   # explicit source start times (s); others centred in the clip
+TITLE_FRAMES = 45
 def gain_for(sample):
     f = sample.reshape(-1, 3).astype(np.float32); lum = f.mean(1)
     hi = f[lum >= np.percentile(lum, 92)].mean(0)
@@ -94,7 +87,7 @@ for key, cuts in RUNS:
         for j in range(L):
             fr = get(st + j)
             v = grade(view(fr, sc, fx, fy), gain)
-            if first_shot: v = v * (1 - TA) + TXT * TA
+            if fno < TITLE_FRAMES: v = v * (1 - TA) + TXT * TA
             v = v + GRAIN[fno % len(GRAIN)]
             ff.stdin.write(np.clip(v, 0, 255).astype(np.uint8).tobytes()); fno += 1
         first_shot = False
