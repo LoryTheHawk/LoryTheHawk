@@ -15,7 +15,7 @@ SHOTS = [
  ("IMG_1873.mp4",  7,  8, 2.00, (2.3,  1.0, .55)),   # Vilnius: crumbling courtyard } a different place
  ("IMG_1981.mp4",  8,  9, 1.50, (1,    .50, .50)),   # Lithuania: roadside station  } on every cut
  ("IMG_1880.mp4",  9, 10, 1.00, (1.3,  .38, .45)),   # Vilnius: bronze statue      }
- ("IMG_2022.mp4", 10, 12, 0.00, (1,    .50, .50)),   # Riga: Freedom Monument, sculpted base
+ ("IMG_2107.mp4", 10, 12, 1.20, (1,    .50, .50)),   # Tallinn: snowed-in car at night, Estonian flag
  ("IMG_1890.mp4", 12, 16, 0.40, (1,    .20, .50)),   # Vilnius: seated sculptures
  ("IMG_1862.mp4", 16, 20, 1.90, (1,    .50, .50)),   # Vilnius: Hotel Panorama, people crossing the snow
  ("IMG_1953.jpeg", 20, 24, 0.0, (1,    .50, .50)),   # Vilnius: Three Crosses in fog (into the music break)
