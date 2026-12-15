@@ -64,8 +64,8 @@ class Lorenzo:
 ## 💬 Quote of the day
 
 <!--QUOTE:START-->
-> *"The stock market is a device for transferring money from the impatient to the patient."*
-> — **Warren Buffett**
+> *"Know what you own, and know why you own it."*
+> — **Peter Lynch**
 <!--QUOTE:END-->
 
 <sub>🔄 Updated every day by a tiny GitHub Action.</sub>
