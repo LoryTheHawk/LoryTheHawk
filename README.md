@@ -63,14 +63,14 @@ class Lorenzo:
 | **Vintage Cars as an Alternative Investment** | Investment case at Kozminski University: should a wealthy client put 5% of the portfolio into classic cars? K500 index vs S&P 500 and inflation (1994–2026), repeat sales, price drivers and net returns after costs. [Read the extract](https://lorythehawk.github.io/#projects) |
 | **VaR & Expected Shortfall** | Market risk model built at Sapienza: VaR and ES with historical, parametric and Monte Carlo methods, loss distributions for a multi-asset portfolio and regulatory checks (VaR breaches, Basel multipliers) |
 
-## 💬 Quote of the day
+## 💬 Quote of the week
 
 <!--QUOTE:START-->
-> *"Try and leave this world a little better than you found it."*
-> — **Robert Baden-Powell**
+> *"Risk comes from not knowing what you're doing."*
+> — **Warren Buffett**
 <!--QUOTE:END-->
 
-<sub>🔄 Updated every day by a tiny GitHub Action.</sub>
+<sub>🔄 Updated every week by a tiny GitHub Action.</sub>
 
 ---
 
