@@ -1,8 +1,8 @@
-name: Quote of the day
+name: Quote of the week
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 6 * * 1"  # Mondays: one commit a week instead of one a day
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pick today's quote
+      - name: Pick this week's quote
         run: python3 .github/scripts/quote_of_the_day.py README.md
 
       - name: Commit if changed
@@ -25,5 +25,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: quote of the day"
+          git commit -am "chore: quote of the week"
           git push

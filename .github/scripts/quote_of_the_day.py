@@ -22,7 +22,7 @@ END = "<!--QUOTE:END-->"
 
 
 def main(path):
-    text, author = QUOTES[datetime.date.today().toordinal() % len(QUOTES)]
+    text, author = QUOTES[datetime.date.today().toordinal() // 7 % len(QUOTES)]
     block = f'{START}\n> *"{text}"*\n> — **{author}**\n{END}'
 
     with open(path, encoding="utf-8") as f:
